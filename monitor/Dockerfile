@@ -1,9 +1,15 @@
-FROM maven:3.11.0-openjdk-17 as build
+FROM ubuntu:latest AS build
+
+RUN apt-get update
+RUN apt-get install openjdk-17-jdk -y
 COPY . .
+
+RUN apt-get install maven -y
 RUN mvn clean install
 
-FROM eclipse-temurin:17-jdk
-COPY --from=build /target/familyhud-0.0.1-SNAPSHOT.jar monitorhidrico.jar
+FROM openjdk:17-jdk-shipilev/openjdk
 EXPOSE 8081
-ENTRYPOINT ["java", "-jar","monitorhidrico.jar"]gt
-#att
+
+COPY --from=build /target/monitor-0.0.1-SNAPSHOT.jar monitor.jar
+
+ENTRYPOINT ["java","-jar","/monitor.jar"]
