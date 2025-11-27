@@ -34,6 +34,11 @@
             padding: 20px;
         }
 
+        footer {
+          margin-top: 30%;
+          
+        }
+
         .container {
             display: flex;
             max-width: 1000px;
@@ -238,6 +243,45 @@
                 padding: 30px;
             }
         }
+
+        /* NOVO BLOCO PARA LOGO */
+.logo-box {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+
+}
+.insta-box {
+    display: flex;
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Mantém tudo centralizado no rodapé */
+    gap: 12px; /* Espaço entre a imagem e o texto */
+    margin-top: 10px;
+}
+
+.insta-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.insta-text {
+    color: rgb(223, 13, 111);
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
     </style>
 </head>
 <body>
@@ -245,8 +289,11 @@
     <!-- Seção de Boas-Vindas -->
     <div class="welcome-section">
         <div class="logo">
-            <div class="logo-icon">💧</div>
-            <h1>MonitorHídrico</h1>
+            <div class="logo-box">
+    <img src="logobranca.png" class="logo-img" alt="Logo">
+</div>
+
+            <h1>Monitor Hídrico (2022)</h1>
         </div>
         <div class="welcome-text">
             <h2>Monitoramento Inteligente de Recursos Hídricos</h2>
@@ -268,7 +315,7 @@
                 </div>
             </div>
             <div class="feature">
-                <div class="feature-icon">⚡</div>
+                <div class="feature-icon">🌐​</div>
                 <div>
                     <h4>Multimodais</h4>
                     <p>Acesse de qualquer dispositivo com internet</p>
@@ -280,8 +327,8 @@
     <!-- Seção de Autenticação -->
     <div class="auth-section">
         <div class="auth-tabs">
-            <button class="auth-tab active" data-tab="login">Entrar</button>
-            <button class="auth-tab" data-tab="register">Cadastrar</button>
+            <button class="auth-tab active" data-tab="login">🛅Entrar</button>
+            <button class="auth-tab" data-tab="register">🪪Cadastrar</button>
         </div>
 
         <!-- Formulário de Login -->
@@ -301,6 +348,15 @@
             </form>
             <div class="forgot-password">
                 <a href="#" id="forgotPasswordLink">Esqueceu sua senha?</a>
+                <footer>
+                    <div class="insta-box">
+                    <a href="https://www.instagram.com/monitor.hidrico/" target="_blank">
+                        <img src="image.png" alt="Instagram" class="insta-img">
+                    </a>
+                        <p class="insta-text">Instagram</p>
+                    </div>
+                </footer>
+
             </div>
         </div>
 

@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>MonitorHídrico — Dashboard</title>
+    <title>Monitor Hídrico (2022) — Dashboard</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -55,13 +55,14 @@
           gap: 12px;
         }
 
-        .drop {
+        /* .drop {
           width: 42px;
           height: 42px;
           background: linear-gradient(180deg, #00c0d9, #00aebf);
           border-radius: 50%;
           box-shadow: inset 0 -8px 18px rgba(255, 255, 255, 0.2);
-        }
+          
+        } */
 
         .brand h1 {
           font-size: 20px;
@@ -347,6 +348,25 @@
           .wrap { grid-template-columns: 1fr; max-width: 900px; }
           .side { order: 2; }
         }
+
+                /* NOVO BLOCO PARA LOGO */
+        .logo-box {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+
+        }
+
     </style>
 </head>
 
@@ -354,9 +374,12 @@
 <div class="wrap" id="app">
     <header>
         <div class="brand">
-            <div class="drop" aria-hidden></div>
+           <div class="logo-box">
+    <img src="logobranca.png" class="logo-img" alt="Logo">
+</div>
+
             <div>
-                <h1>MonitorHídrico</h1>
+                <h1>Monitor Hídrico (2022)</h1>
                 <div style="font-size:12px;color:var(--muted)">Monitoramento de sensores</div>
             </div>
         </div>
@@ -389,14 +412,14 @@
                     <div class="icon warn">!</div>
                     <div>
                         <h4>Alerta de Nível Crítico</h4>
-                        <p>Sensor Rio Principal — Nível: <strong>85%</strong><br><small>Há 15 minutos</small></p>
+                        <p>Sensor Coronel Veiga Gulf — Nível: <strong>85%</strong><br><small>Há 15 minutos</small></p>
                     </div>
                 </div>
                 <div class="notif-item">
                     <div class="icon info">i</div>
                     <div>
                         <h4>Novo Sensor Conectado</h4>
-                        <p>Sensor "Represa Leste" foi adicionado<br><small>Há 2 horas</small></p>
+                        <p>Sensor "Rua da Imperatriz Obelico" foi adicionado<br><small>Há 2 horas</small></p>
                     </div>
                 </div>
             </div>
@@ -431,7 +454,7 @@
         </div>
     </aside>
 
-    <footer>Demo — Sistema de Monitoramento Hídrico</footer>
+    <footer>Monitor Hídrico (2022) </footer>
 </div>
 
 <!-- Modal de Edição -->
@@ -493,6 +516,7 @@
             this.API_BASE_URL = "http://localhost:8081/api";
             this.token = localStorage.getItem('mh_token');
         }
+        
 
         // Registrar token FCM no backend
         async registerFCMToken(fcmToken) {
@@ -1146,6 +1170,62 @@ window.onload = initMap;
     });
 
     document.addEventListener("DOMContentLoaded", carregarSensores);
+
+
+    // Verifica alertas a cada 5 segundos
+function verificarAlertas() {
+    setInterval(() => {
+        const ultimoAlerta = localStorage.getItem('ultimoAlerta');
+        
+        if (ultimoAlerta) {
+            const alerta = JSON.parse(ultimoAlerta);
+            const agora = new Date().getTime();
+            
+            // Se o alerta foi criado há menos de 10 segundos
+            if (agora - alerta.timestamp < 10000) {
+                mostrarAlertaNaPagina(alerta);
+            }
+            
+            // Remove o alerta depois de mostrado
+            localStorage.removeItem('ultimoAlerta');
+        }
+    }, 5000);
+}
+
+// Mostra alerta na página
+function mostrarAlertaNaPagina(alerta) {
+    // Cria um popup simples
+    const popup = document.createElement('div');
+    popup.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #ff4757;
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        z-index: 10000;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    `;
+    
+    popup.innerHTML = `
+        <strong>🚨 ${alerta.titulo}</strong>
+        <p>${alerta.mensagem}</p>
+        <small>${new Date().toLocaleTimeString()}</small>
+    `;
+    
+    document.body.appendChild(popup);
+    
+    // Remove depois de 5 segundos
+    setTimeout(() => {
+        popup.remove();
+    }, 5000);
+}
+
+// Inicia quando a página carrega
+document.addEventListener('DOMContentLoaded', function() {
+    verificarAlertas();
+});
 </script>
 </body>
 </html>
